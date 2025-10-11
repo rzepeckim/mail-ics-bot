@@ -1,6 +1,7 @@
 # Mail-ICS Bot
 
-An automated service that monitors a Gmail inbox, extracts event details using the Groq AI API, and replies with an `.ics` calendar file.
+#### An automated service that monitors a Gmail inbox, extracts event details using the Groq AI API, and replies with an `.ics` calendar file.
+
 
 ![Mail-ICS Bot Demo](assets/demo.gif) 
 ---
