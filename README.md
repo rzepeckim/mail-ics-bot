@@ -20,7 +20,7 @@
 
 1.  **Clone the repository and create your configuration file:**
     ```bash
-    git clone [https://github.com/your-username/mail-ics-bot.git](https://github.com/your-username/mail-ics-bot.git)
+    git clone https://github.com/rzepeckim/mail-ics-bot.git
     cd mail-ics-bot
     cp .env.example .env
     ```
@@ -29,6 +29,7 @@
     - `EMAIL`: Your full Gmail address.
     - `PASSWORD`: A **Google App Password** (not your regular password).
     - `GROQ_API_KEY`: Your API key from the [Groq Console](https://console.groq.com/).
+    - `CHECK_INTERVAL` (optional): Polling interval in seconds, default `60`.
 
 ---
 
@@ -42,3 +43,28 @@ docker build -t mail-ics-bot .
 
 # 2. Run the container
 docker run --rm --env-file .env mail-ics-bot
+```
+
+---
+
+## How it works
+
+1. The bot polls the Gmail inbox over IMAP for unread messages.
+2. The message text is sent to the Groq API (`llama-3.3-70b-versatile`), which extracts the event details.
+3. An `.ics` file is generated from those details.
+4. The bot replies to the sender over SMTP with the `.ics` attached.
+
+## Configuration
+
+| Variable | Required | Default | Description |
+|---|---|---|---|
+| `EMAIL` | yes | | Gmail address the bot monitors and replies from |
+| `PASSWORD` | yes | | Google App Password |
+| `GROQ_API_KEY` | yes | | Groq API key |
+| `CHECK_INTERVAL` | no | `60` | Seconds between inbox checks |
+
+## Limitations
+
+- Works with Gmail only (`imap.gmail.com`, `smtp.gmail.com`).
+- Event extraction depends on an external LLM, so results can be wrong for ambiguous messages; check the attached event before relying on it.
+- Email content is sent to the Groq API.
